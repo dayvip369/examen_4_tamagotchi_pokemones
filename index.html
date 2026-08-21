@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <title>Examen_3_Tamagotchi_Pokemones</title>
+</head>
+
+<body class="bg-gray-100 p-2 font-sans min-h-screen">
+
+<main class="w-full max-w-6xl mx-auto bg-white rounded-xl shadow-lg p-2 sm:p-3">
+
+  <!-- FORMULARIO -->
+
+  <form
+    id="formularioJuego"
+    class="flex flex-col sm:flex-row gap-2 items-center mb-3"
+  >
+
+    <label
+      for="seleccionar"
+      class="font-semibold text-sm sm:text-base"
+    >
+      Selecciona el Tamagotchi con el cual quieres jugar:
+    </label>
+
+    <select
+      id="seleccionar"
+      class="flex-1 border-2 border-gray-600 rounded-xl p-2 text-black min-w-0 w-full"
+      required
+    >
+    </select>
+
+    <button
+      type="submit"
+      class="w-full sm:w-auto bg-gray-500 hover:bg-gray-600 text-white font-bold rounded-xl px-4 py-2 transition"
+    >
+      Continuar juego
+    </button>
+
+  </form>
+
+
+  <!-- VOLVER -->
+
+  <button
+    id="volver"
+    class="hidden w-full sm:w-auto bg-gray-200 hover:bg-gray-400 text-gray-800 font-bold rounded-xl px-4 py-2 transition mb-2"
+  >
+    ⬅ Volver al inicio
+  </button>
+
+
+  <!-- JUEGO -->
+
+  <div id="juego" class="hidden">
+
+    <div
+      class="w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200"
+    >
+
+      <!-- PARTE PRINCIPAL -->
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 p-3 md:p-5"
+      >
+
+        <!-- IMAGEN -->
+
+        <div
+          class="flex flex-col items-center justify-center relative"
+        >
+
+          <!-- Fondo decorativo -->
+
+          <div
+            class="absolute w-48 sm:w-60 md:w-72 h-48 sm:h-60 md:h-72 bg-yellow-300 rounded-full blur-3xl opacity-30"
+          ></div>
+
+
+          <!-- Contenedor de imagen -->
+
+          <div
+            class="relative bg-gradient-to-br from-yellow-100 to-orange-100 rounded-3xl p-4 sm:p-6 md:p-8 border border-yellow-200 shadow-xl"
+          >
+
+            <img
+              id="imagen-tamagotchi"
+              class="w-40 sm:w-52 md:w-60 lg:w-64 drop-shadow-2xl hover:scale-105 transition duration-500"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- INFORMACIÓN -->
+
+        <div class="flex flex-col justify-center">
+
+          <!-- NOMBRE -->
+
+          <div class="mb-3">
+
+            <p
+              id="titulo"
+              class="uppercase tracking-[4px] sm:tracking-[6px] text-gray-400 font-bold mb-1 text-xs sm:text-sm"
+            >
+            </p>
+
+
+            <h1
+              id="nombre"
+              class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-800 leading-none"
+            >
+            </h1>
+
+
+            <p
+              id="descripcion"
+              class="text-xs sm:text-sm leading-tight text-black mt-2"
+            >
+            </p>
+
+
+            <div
+              class="w-20 sm:w-28 h-1.5 bg-gradient-to-r from-pink-500 to-orange-400 rounded-full mt-2"
+            ></div>
+
+          </div>
+
+
+          <!-- BARRAS -->
+
+          <div class="space-y-1.5">
+
+            <!-- SALUD -->
+
+            <div>
+
+              <div class="flex justify-between items-center mb-0.5">
+
+                <span class="font-bold text-xs sm:text-sm">
+                  ❤️ Salud
+                </span>
+
+                <span
+                  id="salud-text"
+                  class="text-xs sm:text-sm"
+                >
+                  0
+                </span>
+
+              </div>
+
+              <div
+                class="h-2 bg-gray-200 rounded-full overflow-hidden"
+              >
+
+                <div
+                  id="salud-bar"
+                  class="h-full bg-red-500"
+                  style="width:0%"
+                ></div>
+
+              </div>
+
+            </div>
+
+
+            <!-- FELICIDAD -->
+
+            <div>
+
+              <div class="flex justify-between items-center mb-0.5">
+
+                <span class="font-bold text-xs sm:text-sm">
+                  😊 Felicidad
+                </span>
+
+                <span
+                  id="felicidad-text"
+                  class="font-black text-yellow-500 text-xs sm:text-sm"
+                >
+                  0
+                </span>
+
+              </div>
+
+              <div
+                class="h-2 bg-gray-200 rounded-full overflow-hidden"
+              >
+
+                <div
+                  id="felicidad-bar"
+                  class="h-full bg-yellow-400"
+                  style="width:0%"
+                ></div>
+
+              </div>
+
+            </div>
+
+
+            <!-- LIMPIEZA -->
+
+            <div>
+
+              <div class="flex justify-between items-center mb-0.5">
+
+                <span class="font-bold text-xs sm:text-sm">
+                  ⛲ Limpieza
+                </span>
+
+                <span
+                  id="limpieza-text"
+                  class="font-black text-cyan-500 text-xs sm:text-sm"
+                >
+                  0
+                </span>
+
+              </div>
+
+              <div
+                class="h-2 bg-gray-200 rounded-full overflow-hidden"
+              >
+
+                <div
+                  id="limpieza-bar"
+                  class="h-full bg-cyan-500"
+                  style="width:0%"
+                ></div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ENERGÍA -->
+
+            <div>
+
+              <div class="flex justify-between items-center mb-0.5">
+
+                <span class="font-bold text-xs sm:text-sm">
+                  ⚡ Energía
+                </span>
+
+                <span
+                  id="energia-text"
+                  class="font-black text-green-500 text-xs sm:text-sm"
+                >
+                  0
+                </span>
+
+              </div>
+
+              <div
+                class="h-2 bg-gray-200 rounded-full overflow-hidden"
+              >
+
+                <div
+                  id="energia-bar"
+                  class="h-full bg-green-500"
+                  style="width:0%"
+                ></div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- MENSAJE -->
+
+          <div
+            id="message"
+            class="mt-2 text-center text-base sm:text-lg font-black text-gray-700"
+          >
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- BOTONES + REGLAS -->
+
+      <div class="bg-gray-100 border-t p-2 sm:p-3">
+
+        <!-- BOTONES -->
+
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2"
+        >
+
+          <button
+            id="alimentar"
+            class="bg-white hover:bg-green-500 hover:text-white font-bold py-1.5 sm:py-2 rounded-xl shadow-lg transition text-sm"
+          >
+            🍎 Alimentar
+          </button>
+
+
+          <button
+            id="jugar"
+            class="bg-white hover:bg-yellow-400 hover:text-white font-bold py-1.5 sm:py-2 rounded-xl shadow-lg transition text-sm"
+          >
+            ⚽ Jugar
+          </button>
+
+
+          <button
+            id="dormir"
+            class="bg-white hover:bg-indigo-500 hover:text-white font-bold py-1.5 sm:py-2 rounded-xl shadow-lg transition text-sm"
+          >
+            😴 Dormir
+          </button>
+
+
+          <button
+            id="duchar"
+            class="bg-white hover:bg-cyan-500 hover:text-white font-bold py-1.5 sm:py-2 rounded-xl shadow-lg transition text-sm"
+          >
+            🚿 Duchar
+          </button>
+
+
+          <button
+            id="reprender"
+            class="bg-white hover:bg-red-500 hover:text-white font-bold py-1.5 sm:py-2 rounded-xl shadow-lg transition text-sm"
+          >
+            😡 Reprender
+          </button>
+
+
+          <button
+            id="acariciar"
+            class="bg-white hover:bg-pink-500 hover:text-white font-bold py-1.5 sm:py-2 rounded-xl shadow-lg transition text-sm"
+          >
+            💕 Acariciar
+          </button>
+
+        </div>
+
+
+        <!-- REGLAS -->
+
+        <div class="mt-2 w-full flex justify-center">
+
+          <div
+            class="bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-200 text-cyan-800 rounded-xl p-2 max-w-2xl text-center shadow-lg"
+          >
+
+            <p
+              class="text-xs sm:text-sm leading-tight text-cyan-700"
+            >
+
+              <span class="text-base sm:text-lg">
+                ℹ️ Reglas del juego
+              </span>
+
+              <br>
+
+              El juego comienza y cada 5 segundos:
+              salud, felicidad, limpieza y energía disminuirán
+              automáticamente.
+
+              Mantén a tu Pokemon con vida:
+              si <strong>salud</strong> y <strong>energía</strong>
+              llegan a <strong>cero</strong>,
+              el <strong>juego termina</strong>.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+<script defer src="./js/clase_tamagotchi.js"></script>
+<script defer src="./js/array_tamagotchis.js"></script>
+<script defer src="./js/main.js"></script>
+
+</body>
+</html>
+
